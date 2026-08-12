@@ -8,9 +8,6 @@
     {% for post in term.pages %}
       <li>
         <a href="{{ post.permalink }}">{{ post.title }}</a>
-        <div class="post-meta">
-          {% if post.date %}<time datetime="{{ post.date }}">{{ post.date | date(format="%B %-d, %Y") }}</time>{% endif %}
-        </div>
       </li>
     {% endfor %}
   </ul>

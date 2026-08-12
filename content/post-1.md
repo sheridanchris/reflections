@@ -1,6 +1,6 @@
 +++
 title = "Post 1"
-date = 2026-08-12
+weight = 1
 [taxonomies]
 tags = ["tag 1", "tag 2"]
 +++
