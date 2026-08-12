@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <header>
+    <h1>{{ section.title }}</h1>
+    <div class="description">{{ section.content | safe }}</div>
+  </header>
+
+  {% set tags = get_taxonomy(kind="tags") %}
+  {% if tags.items %}
+    <section aria-labelledby="tags-heading">
+      <h2 id="tags-heading">Tags</h2>
+      <ul class="tag-list">
+        {% for tag in tags.items %}
+          <li><a href="{{ tag.permalink }}">#{{ tag.name }}</a> <span>{{ tag.pages | length }}</span></li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+
+  <section aria-labelledby="posts-heading">
+    <h2 id="posts-heading">Posts</h2>
+    {% if section.pages %}
+      <ul class="post-list">
+        {% for post in section.pages %}
+          <li>
+            <a href="{{ post.permalink }}">{{ post.title }}</a>
+            <div class="post-meta">
+              {% if post.date %}<time datetime="{{ post.date }}">{{ post.date | date(format="%B %-d, %Y") }}</time>{% endif %}
+            </div>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>No posts yet.</p>
+    {% endif %}
+  </section>
+{% endblock content %}

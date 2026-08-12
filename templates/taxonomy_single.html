@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}{{ term.name }} · {{ config.title }}{% endblock title %}
+
+{% block content %}
+  <header><h1>#{{ term.name }}</h1></header>
+  <ul class="post-list taxonomy-posts">
+    {% for post in term.pages %}
+      <li>
+        <a href="{{ post.permalink }}">{{ post.title }}</a>
+        <div class="post-meta">
+          {% if post.date %}<time datetime="{{ post.date }}">{{ post.date | date(format="%B %-d, %Y") }}</time>{% endif %}
+        </div>
+      </li>
+    {% endfor %}
+  </ul>
+{% endblock content %}

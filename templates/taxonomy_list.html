@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}Tags · {{ config.title }}{% endblock title %}
+
+{% block content %}
+  <header><h1>Tags</h1></header>
+  {% if terms %}
+    <ul class="tag-directory">
+      {% for tag in terms %}
+        <li>
+          <a href="{{ tag.permalink }}">#{{ tag.name }}</a>
+          <span>{{ tag.pages | length }}</span>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No tags yet.</p>
+  {% endif %}
+{% endblock content %}
