@@ -8,6 +8,7 @@
     {% for post in term.pages %}
       <li>
         <a href="{{ post.permalink }}">{{ post.title }}</a>
+        {% if post.draft %}<span class="draft-indicator">Draft</span>{% endif %}
       </li>
     {% endfor %}
   </ul>

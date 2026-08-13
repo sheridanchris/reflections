@@ -1,5 +1,6 @@
 +++
 title = "Post 1"
+draft = false
 weight = 1
 [taxonomies]
 tags = ["tag 1", "tag 2"]
